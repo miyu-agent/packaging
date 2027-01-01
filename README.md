@@ -23,9 +23,9 @@
 
 | 工作流 | 做什么 | 密钥 |
 |---|---|---|
-| [`aur.yml`](.github/workflows/aur.yml) | 把 [LiteMiyu](https://github.com/miyu-agent/litemiyu) 的一次发布推送到 AUR（包名 `litemiyu-bin`） | `AUR_SSH_PRIVATE_KEY` |
+| [`aur.yml`](.github/workflows/aur.yml) | 把 [mi](https://github.com/miyu-agent/mi) 的一次发布推送到 AUR（包名 `mi-agent-bin`，以及依赖它的 `mi-agent`） | `AUR_SSH_PRIVATE_KEY` |
 
-npm 不在这里发：从 2026.11.3 起，LiteMiyu 的 npm 包由它自己仓库的 `npm.yml` 用 npm 的可信发布（Trusted Publishing）发出，不使用令牌。
+npm 不在这里发：mi 的 npm 包由它自己仓库的 `npm.yml` 用 npm 的可信发布（Trusted Publishing）发出，不使用令牌。
 
 这个工作流手动触发，默认只演练，不向外推送。它的做法是：
 
@@ -33,7 +33,7 @@ npm 不在这里发：从 2026.11.3 起，LiteMiyu 的 npm 包由它自己仓库
 2. 填好模板，在不接触密钥的环境里实际安装一遍、运行一次。
 3. 不是演练时，才在另一个只做推送的任务里使用密钥。
 
-模板放在程序自己的仓库里（LiteMiyu 的在它的 `packaging/` 目录），随程序的版本一起修改。Homebrew 的配方由 [miyu-agent/homebrew-tap](https://github.com/miyu-agent/homebrew-tap) 自己的工作流更新，那里不需要另外的密钥。
+模板放在程序自己的仓库里（mi 的在它的 `packaging/` 目录），随程序的版本一起修改。Homebrew 的配方由 [miyu-agent/homebrew-tap](https://github.com/miyu-agent/homebrew-tap) 自己的工作流更新，那里不需要另外的密钥。
 
 ## 发布一个版本
 

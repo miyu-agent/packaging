@@ -23,9 +23,9 @@ The secrets used for publishing are stored only in this repository's settings; t
 
 | Workflow | What it does | Secret |
 |---|---|---|
-| [`aur.yml`](.github/workflows/aur.yml) | Pushes one release of [LiteMiyu](https://github.com/miyu-agent/litemiyu) to the AUR (package name `litemiyu-bin`) | `AUR_SSH_PRIVATE_KEY` |
+| [`aur.yml`](.github/workflows/aur.yml) | Pushes one release of [mi](https://github.com/miyu-agent/mi) to the AUR (package `mi-agent-bin`, and `mi-agent`, which depends on it) | `AUR_SSH_PRIVATE_KEY` |
 
-npm is not published from here: since 2026.11.3, LiteMiyu's npm packages are published by the `npm.yml` in its own repository through npm Trusted Publishing, without a token.
+npm is not published from here: mi's npm packages are published by the `npm.yml` in its own repository through npm Trusted Publishing, without a token.
 
 The workflow is triggered by hand and defaults to a dry run that pushes nothing. It works like this:
 
@@ -33,7 +33,7 @@ The workflow is triggered by hand and defaults to a dry run that pushes nothing.
 2. Fill in the template, then do a real install and one run in an environment that never touches the secrets.
 3. Only when it is not a dry run, use the secret in a separate job that does nothing but push.
 
-The templates live in the program's own repository (LiteMiyu's are in its `packaging/` directory) and change together with the program's version. The Homebrew formula is updated by the workflow of [miyu-agent/homebrew-tap](https://github.com/miyu-agent/homebrew-tap) itself, which needs no extra secret.
+The templates live in the program's own repository (mi's are in its `packaging/` directory) and change together with the program's version. The Homebrew formula is updated by the workflow of [miyu-agent/homebrew-tap](https://github.com/miyu-agent/homebrew-tap) itself, which needs no extra secret.
 
 ## Publishing a version
 
